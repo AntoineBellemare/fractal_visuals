@@ -2,7 +2,7 @@
 
 A SDXL fine-tune (RealVisXL_V4.0) generates 5 prompt variations x 10 images
 per family for all 32 families in the toolbox. Multifractality (c1, c2) is
-measured on every output with the same `mfractal.wavelet_leaders_2d`
+measured on every output with the same `fractalism.wavelet_leaders_2d`
 estimator used in the procedural sweep, so the two are directly comparable.
 
 ## Files

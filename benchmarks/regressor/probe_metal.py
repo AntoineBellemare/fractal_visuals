@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 OUT = ROOT / "benchmarks" / "regressor"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")

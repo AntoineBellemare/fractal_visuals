@@ -9,7 +9,7 @@ Independent audit of the APPLICATIONS.md claim (section 1, lines 18-21):
      compresses the range but the mapping is near-deterministic)."
 
 No script, CSV, or log in this repo produces those numbers, and
-`mfractal.box_count_support` (D0 of a binary set) and `mfractal.local_fd_map`
+`fractalism.box_count_support` (D0 of a binary set) and `fractalism.local_fd_map`
 (a structure-function estimator) are NOT differential box counting of a
 greyscale surface. This script implements real DBC (Sarkar & Chaudhuri 1994),
 sanity-checks it against known-answer inputs, and then measures corr(c1, FD)
@@ -111,7 +111,7 @@ def dbc_fd(field: np.ndarray, box_sizes=None, return_fit: bool = False):
 
 
 # --------------------------------------------------------------------------- #
-# Independent ground truth: spectral-synthesis fBm (own code, not mfractal)
+# Independent ground truth: spectral-synthesis fBm (own code, not fractalism)
 # --------------------------------------------------------------------------- #
 def fbm2d(n: int, H: float, seed: int | None = None) -> np.ndarray:
     """2D fractional Brownian surface via spectral synthesis. PSD ~ f^-(2H+2)
@@ -129,7 +129,7 @@ def fbm2d(n: int, H: float, seed: int | None = None) -> np.ndarray:
 
 
 def realized_hurst(field: np.ndarray) -> float:
-    """Independent (non-DBC, non-mfractal) structure-function estimate of H,
+    """Independent (non-DBC, non-fractalism) structure-function estimate of H,
     used only to check that fbm2d() actually realised close to its target H
     -- decoupled from the DBC estimator under test."""
     x = np.asarray(field, float)
@@ -184,7 +184,7 @@ def run_sanity(n: int = CANON_RES, seeds_per_H: int = 6, verbose: bool = True) -
         print(f"flat image:  FD = {out['flat_fd']:.4f}   (expect ~2.0)")
         print(f"white noise: FD = {out['noise_fd']:.4f}   (expect ~3.0)")
         print()
-        print("fractional Brownian surfaces (spectral synthesis, independent of mfractal):")
+        print("fractional Brownian surfaces (spectral synthesis, independent of fractalism):")
         print(f"{'H_target':>9} {'H_realized':>11} {'FD_dbc':>10} {'3-H_real (ideal)':>18}")
         for H, hr, fd in zip(Hs, hreal_means, fd_means):
             print(f"{H:9.2f} {hr:11.3f} {fd:10.3f} {3 - hr:18.3f}")

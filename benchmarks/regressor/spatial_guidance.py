@@ -45,7 +45,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "benchmarks" / "diffusion"))
-import mfractal as mf                                  # noqa: E402
+import fractalism as mf                                  # noqa: E402
 import guided_sample as gs                             # noqa: E402
 import joint_montage as jm                             # noqa: E402
 from build_corpus import measure_c2, load_field        # noqa: E402

@@ -38,7 +38,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 OUT = ROOT / "benchmarks" / "regressor"
 OUT.mkdir(parents=True, exist_ok=True)

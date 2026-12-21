@@ -26,7 +26,7 @@ from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 RESULTS = ROOT / "benchmarks" / "results"
 FIG = ROOT / "benchmarks" / "figures"
@@ -58,7 +58,7 @@ CURATED = {
 }
 CONTROLS = {"gneiss", "warped_fbm"}  # explicit monofractal anchors
 
-# Retirement registry now lives in the package (mfractal/retired.py) so that every
+# Retirement registry now lives in the package (fractalism/retired.py) so that every
 # consumer can query it — keeping a private copy here is what let build_pareidolia.py
 # drift onto three families that no longer exist.
 DROPPED = mf.DROPPED

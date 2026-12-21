@@ -17,7 +17,7 @@ Three families covering distinct rust morphologies:
                    Inverse polarity of rust_pitted: bright concentrations on
                    dark, not dark pits on bright. cx grows bead density.
 
-All return [0, 1] floats; display with mfractal.flagships.punch and colorize
+All return [0, 1] floats; display with fractalism.flagships.punch and colorize
 with the FAMILY_PALETTES entries (rust_oxide / corrosion_grit / ferric_dew).
 """
 from __future__ import annotations

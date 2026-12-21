@@ -79,7 +79,7 @@ def half_c2(img, direction="h"):
         left, right = a[:h // 3], a[2 * h // 3:]
     def m(x):
         s = np.asarray(Image.fromarray((x * 255).astype(np.uint8)).resize((512, 512)), float) / 255
-        import mfractal as mf
+        import fractalism as mf
         return float(mf.wavelet_leaders_2d(s)["c2"])
     return m(left), m(right)
 

@@ -80,6 +80,6 @@ From `../regressor/PLAN_embedded_percepts.md`, Tier 2/3:
 2. The c2 residual at high complexity (~0.04) is from the reorder tempering
    extreme intermittency — worth a c2-lock analogous to the c1-lock if exactness
    matters.
-3. Decide whether to promote `embed_percept` into the `mfractal` package as a
+3. Decide whether to promote `embed_percept` into the `fractalism` package as a
    first-class API once the percept-loading interface is settled.
 4. Map the full **beta × complexity** operating envelope to pick per-use defaults.

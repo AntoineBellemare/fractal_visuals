@@ -7,7 +7,7 @@ research and in art. Every capability claim below is backed by a measurement in 
 
 ## 1. The two parameters
 
-The wavelet-leader formalism (`mfractal.wavelet_leaders_2d`) summarises an image's
+The wavelet-leader formalism (`fractalism.wavelet_leaders_2d`) summarises an image's
 texture statistics in two numbers:
 
 | | meaning | perceptual reading | range we work in |
@@ -54,9 +54,9 @@ ground* (dendrites, spikes, wisps).
 
 | tool | what it does | file |
 |---|---|---|
-| **Procedural generators** | **40** natural-texture families (rock, cloud, fluid, fire, metal, bark, attractor…) | `mfractal/` |
-| **Exact synthesis** | `prescribed_cascade(c1_target, c2_target)` → a field with *exactly* those cumulants | `mfractal/wavelet_cascade.py` |
-| **Estimator** | `wavelet_leaders_2d(field)` → (c1, c2); the ground truth | `mfractal/quantify.py` |
+| **Procedural generators** | **40** natural-texture families (rock, cloud, fluid, fire, metal, bark, attractor…) | `fractalism/` |
+| **Exact synthesis** | `prescribed_cascade(c1_target, c2_target)` → a field with *exactly* those cumulants | `fractalism/wavelet_cascade.py` |
+| **Estimator** | `wavelet_leaders_2d(field)` → (c1, c2); the ground truth | `fractalism/quantify.py` |
 | **Joint regressor** | reads (c1, c2) from any image in one forward pass off the SDXL VAE latent | `joint_regressor.py`, `joint_model.pt` |
 | **Classifier guidance** | steers SDXL generation toward a target (c1, c2) | `joint_montage.py` |
 | **MF-scaffold** | procedural field as img2img init — imposes structure on flat substrates | `mf_scaffold.py` |
@@ -627,7 +627,7 @@ prescribed statistics, not an invisible one.
 | goal | use |
 |---|---|
 | Measure (c1,c2)/FD of existing images | `joint_regressor.py` + `joint_model.pt` |
-| Exact synthetic field at a target | `mfractal.prescribed_cascade` |
+| Exact synthetic field at a target | `fractalism.prescribed_cascade` |
 | Controlled *texture* stimuli | classifier guidance (`joint_montage.py`) |
 | Controlled stimuli on a *flat/resistant* substrate | `mf_scaffold.py` |
 | A spatial **FD/complexity gradient** | `gradient_gallery.py --mode fd` (defaults now reproduce figure 55) |

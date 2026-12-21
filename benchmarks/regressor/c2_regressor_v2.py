@@ -44,7 +44,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf  # noqa: F401  (needed by regen_procedural via c2_regressor)
+import fractalism as mf  # noqa: F401  (needed by regen_procedural via c2_regressor)
 
 # Reuse the MVP's data collection so the corpus stays identical across stages.
 from c2_regressor import collect_diffusion, collect_pareidolia, regen_procedural  # noqa: E402

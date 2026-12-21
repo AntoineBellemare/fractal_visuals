@@ -38,7 +38,7 @@ def generate(family, n=256, complexity=None, seed=None, allow_retired=False):
     """Generate one raw [0,1] stimulus for any rock, cloud, fluid, or bark family.
 
     Retired families raise RetiredFamilyError naming their replacement, rather than falling
-    through to a bare AttributeError from getattr(textures, ...) — see mfractal/retired.py.
+    through to a bare AttributeError from getattr(textures, ...) — see fractalism/retired.py.
     Pass allow_retired=True to transparently redirect an aliased name to its replacement.
     """
     from .retired import resolve_family

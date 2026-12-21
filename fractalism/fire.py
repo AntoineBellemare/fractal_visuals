@@ -10,7 +10,7 @@ Three families with drastically different spatial silhouettes:
   volcanic_fissure -- meandering vertical cracks pouring fire upward through
                       a dark mass; cx grows the fissure count.
 
-All return [0,1] floats; display with mfractal.flagships.punch.
+All return [0,1] floats; display with fractalism.flagships.punch.
 
 Bounzaï-validated (june 2026) out of {inferno_field, firestorm, wildfire_ridge,
 plasma_corona, lava_pool, volcanic_fissure}.

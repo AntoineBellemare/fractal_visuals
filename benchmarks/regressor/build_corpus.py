@@ -4,7 +4,7 @@ build_corpus.py  --  Stage 1/2 unified labeled-corpus builder for the c2 regress
 Assembles (image, c2) pairs from up to five sources into a single manifest, with
 ONE consistent labeling convention so the regression target is clean:
 
-  * c2 is measured with mfractal.wavelet_leaders_2d on the GRAYSCALE [0,1] field
+  * c2 is measured with fractalism.wavelet_leaders_2d on the GRAYSCALE [0,1] field
     resized to CANON_RES (=512) -- the same resolution the diffusion sweep and the
     descriptor sweep used. Mixed-resolution labels (the repo previously had 256 and
     512 floating around) are re-measured here so every label is comparable.
@@ -55,7 +55,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 # --------------------------------------------------------------------------- #
 # Canonical conventions -- shared with train_stage1.py and check_c2_invariance.py

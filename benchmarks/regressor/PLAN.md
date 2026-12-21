@@ -24,8 +24,8 @@ a target c2**. This is the corrected version of the original `PLAN.md`; the
 
 - No regressor is committed yet. The r=0.88 / diffusion-RMSE-0.22 numbers from the
   draft came from an uncommitted workspace and are **not reproducible from this repo**.
-- What *is* in the repo and reusable: `mfractal.wavelet_leaders_2d` (the c2 estimator),
-  `mfractal.generate` / `mfractal.prescribed_cascade` (free CPU image sources), the
+- What *is* in the repo and reusable: `fractalism.wavelet_leaders_2d` (the c2 estimator),
+  `fractalism.generate` / `fractalism.prescribed_cascade` (free CPU image sources), the
   pareidolia set (106 labelled PNGs), and the diffusion **labels** (`analysis.csv`, 320
   rows). The 320 diffusion **PNGs are gitignored** (`benchmarks/diffusion/out/*/`) — they
   must be present locally (from the original run) or regenerated with `generate.py`.

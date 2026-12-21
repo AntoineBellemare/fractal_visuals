@@ -8,14 +8,14 @@ sets built from both.
 
 The earlier monofractal (1/f) work, including the 300 FD stimuli of the online
 pareidolia study (`legacy/images/FD12`, `FD14`, `FD16`), lives under
-[`legacy/`](legacy/). The current toolbox lives in [`mfractal/`](mfractal/).
+[`legacy/`](legacy/). The current toolbox lives in [`fractalism/`](fractalism/).
 
 ---
 
 ## What's inside
 
 ```
-mfractal/                     procedural generators + multifractal estimators
+fractalism/                     procedural generators + multifractal estimators
 benchmarks/run_validation.py  sweep all families x complexity x seed, measure c2 / Delta_alpha
 benchmarks/make_figures.py    catalogs, c2-vs-complexity panels, cross-family scatter, ranks
 benchmarks/pymultifracs_check.py  independent c2 cross-check via pymultifracs
@@ -42,7 +42,7 @@ pip install -r requirements.txt
 ```
 
 ```python
-import mfractal as mf
+import fractalism as mf
 
 # Generate
 img = mf.granite(512, seed=0, complexity=0.7)     # rock family, complexity in [0,1]
@@ -57,7 +57,7 @@ img = mf.generate("prescribed_cascade", n=512, complexity=0.5, seed=1)
 ```
 
 The full generator + estimator reference lives in
-[`mfractal/README.md`](mfractal/README.md); the agent-friendly summary is in
+[`fractalism/README.md`](fractalism/README.md); the agent-friendly summary is in
 [`AGENTS.md`](AGENTS.md).
 
 ---
@@ -105,7 +105,7 @@ and the per-family complexity-knob ranking at
 
 ## Multifractality estimators
 
-Two complementary 2D estimators ship in [`mfractal.quantify`](mfractal/quantify.py):
+Two complementary 2D estimators ship in [`fractalism.quantify`](fractalism/quantify.py):
 
 - `wavelet_leaders_2d(image)` -> log-cumulants **c1** (~ dominant Holder exponent
   / Hurst) and **c2** (intermittency: c2 ~ 0 monofractal, more negative = more
@@ -169,7 +169,7 @@ Stim filenames encode the domain (`r`/`c`/`f`) + a serial index + family, e.g.
 17 of the 106 stimuli come from families retired after the set was built
 (stratified, cloud_mrw, choppy). `mf.generate(..., allow_retired=True)`
 redirects those names to their replacements, and
-[`mfractal/retired.py`](mfractal/retired.py) records every retirement.
+[`fractalism/retired.py`](fractalism/retired.py) records every retirement.
 
 ### Crossed c1 × c2 rock set
 

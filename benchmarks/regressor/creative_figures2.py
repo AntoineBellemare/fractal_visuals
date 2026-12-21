@@ -27,7 +27,7 @@ BLUE, RED, GREY, GREEN = "#1f77b4", "#c0392b", "#9e9e9e", "seagreen"
 
 
 def _c1map(path, win=192, stride=96):
-    import mfractal as mf
+    import fractalism as mf
     a = np.asarray(Image.open(path).convert("L"), float) / 255.0
     a = (a - a.min()) / (np.ptp(a) + 1e-12)
     h, w = a.shape

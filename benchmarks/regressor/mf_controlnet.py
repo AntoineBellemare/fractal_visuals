@@ -29,7 +29,7 @@ from scipy.ndimage import gaussian_filter
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "benchmarks" / "diffusion"))
-import mfractal as mf                                       # noqa: E402
+import fractalism as mf                                       # noqa: E402
 from mf_scaffold import robust_unit as robust_unit_disp, MODEL_ID, NEG, TAIL  # noqa: E402
 from train_stage1 import robust_unit as robust_unit_meas   # measurement (lo=0.5,hi=99.5)  # noqa: E402
 from joint_regressor import JointCNN                        # noqa: E402
@@ -91,7 +91,7 @@ class JointMeasurer:
     """Achieved (c1,c2) of an output PNG.
 
     Returns BOTH readings, because they are not interchangeable:
-      * estimator = mfractal.wavelet_leaders_2d — the GROUND TRUTH. Always quote this.
+      * estimator = fractalism.wavelet_leaders_2d — the GROUND TRUTH. Always quote this.
       * regressor = joint_model.pt — fast, but it is the same network whose gradient drives
         classifier guidance, so on GUIDED outputs it is adversarially attacked and reads
         optimistically. Their gap is itself a useful diagnostic (flag if > 0.05).

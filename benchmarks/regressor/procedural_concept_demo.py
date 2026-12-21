@@ -2,7 +2,7 @@
 procedural_concept_demo.py — the visual analog of what classifier-guided diffusion
 should produce.
 
-Uses mfractal.prescribed_cascade which has a built-in (c1, c2) targeting
+Uses fractalism.prescribed_cascade which has a built-in (c1, c2) targeting
 mechanism. For each "prompt" (here, a fixed seed standing in for prompt+seed
 in the diffusion case), we sweep c2_target across the supported range and
 generate one image per cell. c1_target is held fixed so c2 is the only knob.
@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 SEEDS = [3, 17, 42, 91, 137]                          # rows -- 5 "compositions"
 C2_TARGETS = [-0.03, -0.10, -0.20, -0.35, -0.55]      # cols -- smooth -> strong

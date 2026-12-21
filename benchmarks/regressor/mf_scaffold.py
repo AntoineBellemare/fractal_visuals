@@ -37,7 +37,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "benchmarks" / "diffusion"))
-import mfractal as mf                                  # noqa: E402
+import fractalism as mf                                  # noqa: E402
 from build_corpus import measure_c2, measure_c2_field  # noqa: E402
 
 MODEL_ID = "SG161222/RealVisXL_V4.0"

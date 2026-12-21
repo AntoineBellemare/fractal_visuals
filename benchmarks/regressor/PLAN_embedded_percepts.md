@@ -66,7 +66,7 @@ strategy                              tier  compute   needs model.pt  needs trai
 
 ## Tier 1 — runnable now (pure CPU, procedural toolbox, nothing blocked)
 
-These reuse `mfractal`'s existing c2-controlled fields. No diffusion model, no
+These reuse `fractalism`'s existing c2-controlled fields. No diffusion model, no
 `latent_model.pt`, no GPU. We can build and validate all three immediately.
 
 ### Strategy 1 — luminance-field embedding (first-order)

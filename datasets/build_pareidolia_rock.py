@@ -63,7 +63,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf                                                    # noqa: E402
+import fractalism as mf                                                    # noqa: E402
 
 ROCK = ["marble", "agate", "weathered", "granite", "vesicular", "turbulent",
         "schist", "serpentinite", "flow_banded", "convoluted", "gneiss"]

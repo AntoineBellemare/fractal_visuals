@@ -19,7 +19,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
-import mfractal as mf                                       # noqa: E402
+import fractalism as mf                                       # noqa: E402
 from mf_scaffold import scaffold_init, MODEL_ID, NEG, TAIL   # noqa: E402
 from build_corpus import measure_c2                          # noqa: E402
 

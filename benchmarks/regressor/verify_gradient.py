@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-import mfractal as mf
+import fractalism as mf
 
 # (calm box, turbulent box) as (x0,y0,x1,y1) fractions, per gradient direction
 BOX = {

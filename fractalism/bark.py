@@ -12,7 +12,7 @@ the dead-knot scars (as in real timber).
 
 Both accept complexity in [0,1]: more complexity -> more anchor knots, more
 rings/cracks per anchor, and a stronger multifractal modulation of the wood
-value. Both return [0,1] floats; display with mfractal.flagships.punch.
+value. Both return [0,1] floats; display with fractalism.flagships.punch.
 
 Bounzaï-validated (june 2026): chosen out of {gnarled_oak, burled_oak, riven_oak}
 for visual intricacy. NOTE: their rho(c2, complexity) is positive (more knots ->

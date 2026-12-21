@@ -45,7 +45,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "benchmarks" / "diffusion"))
-import mfractal as mf                                                    # noqa: E402
+import fractalism as mf                                                    # noqa: E402
 from cascade_calibration import Calibration                              # noqa: E402
 from spatial_c2 import zstd                                              # noqa: E402
 import mf_creative as mc                                                 # noqa: E402
