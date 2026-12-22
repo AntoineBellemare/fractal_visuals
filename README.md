@@ -37,7 +37,9 @@ legacy/                       previous notebooks, FD-binned image archive, old-d
 ## Quickstart
 
 ```bash
-pip install -r requirements.txt
+pip install -e .                # the package and its core dependencies
+pip install -e ".[diffusion]"    # adds torch and diffusers for the diffusion-control scripts
+pip install -e ".[dev]"          # adds pytest
 # (pymultifracs is optional - only the cross-check script uses it.)
 ```
 
@@ -254,6 +256,17 @@ checkpoint) and generated images are gitignored and stay on the GPU
 workstation.
 
 ---
+
+## Tests
+
+```bash
+python -m pytest -m "not slow"   # about 10 s
+python -m pytest                 # adds the two Navier-Stokes families, about 35 s
+```
+
+The tests compare every live family and the core estimators with `tests/golden.json` at a fixed
+seed. Run `python tests/make_golden.py` to regenerate the reference when a change to the output
+is intended.
 
 ## License
 

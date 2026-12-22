@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fractalism"
+version = "0.1.0"
+description = "Generate and measure multifractal 2D fields for pareidolia stimulus research."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pywavelets",
+]
+
+[project.optional-dependencies]
+# Diffusion control (latent regressor, guidance, ControlNet experiments).
+diffusion = ["torch", "diffusers", "transformers", "accelerate"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["fractalism*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+markers = ["slow: Navier-Stokes families that take about 20 s each"]
