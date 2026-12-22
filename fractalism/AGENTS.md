@@ -60,9 +60,15 @@ controlled stimuli use the abstract `clouds.py` families.
 ## Module map
 - `generators/` holds `core.py` (fBm and normalisation), `flagships.py`, and one module per
   domain: `textures.py` (rocks), `clouds.py`, `fluids.py`, `bark.py`, `fire.py`, `metal.py`,
-  `levy.py`, `wavelet_cascade.py`, `attractors.py`, `interference.py`, `organic.py`,
+  `levy.py`, `wavelet_cascade.py`, `cascade_calibration.py`, `attractors.py`, `interference.py`, `organic.py`,
   `modulations.py`, `cloudscape.py` (renderer).
-- `measure/` holds `quantify.py` (c1/c2, MFDFA) and `descriptors.py`.
+- `measure/` holds `quantify.py` (c1/c2, MFDFA), `descriptors.py` and `local_cumulants.py`.
+- `control/` holds the diffusion side: `corpus.py`, the pixel, latent, joint and noise-aware
+  regressors, `guidance.py`, `joint_guidance.py`, `scaffold.py`, `controlnet.py`,
+  `spatial_field.py`, `paths.py` and `prompt_banks/`. It needs the `diffusion` extra and is
+  imported on demand. Run a module with `python -m fractalism.control.<name>`.
+- `experiments/` (repo root) holds the scripts that use the package, one folder per question.
+  Run artefacts stay under `benchmarks/regressor/`, or under `FRACTALISM_RUNS` when it is set.
 - `stimuli/` holds `dataset.py` (build/validate/generate), `transforms.py` and `retired.py`.
 - `demo.py` and `README.md` sit at the package root. The flat API (`mf.marble`,
   `mf.wavelet_leaders_2d`) is unchanged.

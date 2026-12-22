@@ -3,7 +3,7 @@ retired.py — the single source of truth for generator families that no longer 
 
 WHY THIS EXISTS. Families get pruned (see commit af17c50, which dropped four generators that
 were pixel-identical to a family already in the catalogue). The knowledge of *what* was dropped
-and *what replaced it* was recorded in `benchmarks/make_figures.py` — a figures script — so
+and *what replaced it* was recorded in `experiments/validation/make_figures.py` — a figures script — so
 nothing else in the repo could consult it. The result: `datasets/build_pareidolia.py` still lists
 three retired families, and `mf.generate` fails on them with a bare
 
@@ -95,5 +95,5 @@ def validate_families(families, *, allow_retired: bool = False) -> list[str]:
     return out
 
 
-# Backwards compatibility: benchmarks/make_figures.py used to own this mapping.
+# Backwards compatibility: experiments/validation/make_figures.py used to own this mapping.
 DROPPED = {k: (f"{v[1]}; use '{v[0]}'" if v[0] else v[1]) for k, v in RETIRED.items()}

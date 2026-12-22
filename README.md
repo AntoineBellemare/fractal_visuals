@@ -15,15 +15,24 @@ pareidolia study (`legacy/images/FD12`, `FD14`, `FD16`), lives under
 ## What's inside
 
 ```
-fractalism/                     procedural generators + multifractal estimators
-benchmarks/run_validation.py  sweep all families x complexity x seed, measure c2 / Delta_alpha
-benchmarks/make_figures.py    catalogs, c2-vs-complexity panels, cross-family scatter, ranks
-benchmarks/pymultifracs_check.py  independent c2 cross-check via pymultifracs
+fractalism/                   the package
+  generators/                 procedural families, prescribed and calibrated cascades
+  measure/                    c1/c2 estimators, MFDFA, local cumulant maps, descriptors
+  stimuli/                    dataset building and validation, display transforms
+  control/                    c1/c2 regressors, guided SDXL sampling, scaffold and ControlNet paths
+experiments/                  scripts that use the package, one folder per question
+  validation/                 family sweeps, c2 / Delta_alpha measurement, figure catalogs
+  diffusion_sweep/            SDXL texture sweep + c2 report
+  regressor_training/         corpus generation, regressor training and evaluation, result docs
+  guidance/                   classifier-guidance montages and c1 x c2 coupling
+  feasibility_atlas/          which (c1, c2) pairs natural prompts reach
+  controlnet/                 MF-ControlNet dataset, training and evaluation
+  spatial_c2/                 within-image c2 gradients
+  creative/                   applications (hidden shapes, animations, galleries)
+  percept_embedding/          embed a percept into a texture at fixed (c1, c2)
 benchmarks/results/           per-experiment CSVs (validation, guidance, atlases, gradients)
 benchmarks/figures/           benchmark and results figures
-benchmarks/diffusion/         SDXL texture sweep + c2 report
-benchmarks/regressor/         c1/c2 regressors, guided SDXL, MF-ControlNet experiments, result docs
-benchmarks/percept_embedding/ embed a percept into a texture at fixed (c1, c2)
+benchmarks/regressor/         run artefacts (corpus, checkpoints, outputs), gitignored
 datasets/build_pareidolia.py  candidate pool -> c2 binning -> balanced selection
 datasets/pareidolia/          the experimental stimulus set (PNG + manifest.csv + montage.png)
 datasets/reach_map.py         where c1 and c2 can be crossed, per domain
@@ -87,7 +96,7 @@ current set.
 (very high per-seed variance).
 
 **Pruned** in 2026-06 after pixel-similarity audit
-([`benchmarks/family_similarity.py`](benchmarks/family_similarity.py)):
+([`experiments/validation/family_similarity.py`](experiments/validation/family_similarity.py)):
 `stratified`, `cloud_mrw`, `choppy`, `levy_marble` — each was a thin
 post-processing layer over a cascade shared with another family and landed
 at pixel correlation > 0.95 at matched seed.
@@ -124,7 +133,7 @@ the within-image FD-varying flagship.
 
 ### Independent cross-check via pymultifracs
 
-`benchmarks/pymultifracs_check.py` runs the
+`experiments/validation/pymultifracs_check.py` runs the
 [pymultifracs](https://github.com/neurospin/pymultifracs) 1D wavelet-leader
 cumulants on rows and columns of each family's median sample as an independent
 implementation. Across the 30 families at n=256, the two estimators agree
@@ -199,13 +208,13 @@ anisotropy per stimulus for use as covariates.
 
 ```bash
 # 1. Validation sweep (~4 min)
-python benchmarks/run_validation.py
+python experiments/validation/run_validation.py
 
 # 2. Figures from the manifest (~30 s)
-python benchmarks/make_figures.py
+python experiments/validation/make_figures.py
 
 # 3. (optional) pymultifracs cross-check (~50 s)
-python benchmarks/pymultifracs_check.py
+python experiments/validation/pymultifracs_check.py
 
 # 4. Pareidolia dataset (~7-8 min)
 python datasets/build_pareidolia.py
@@ -218,8 +227,8 @@ python datasets/make_twins.py --set datasets/pareidolia_rock
 Steps 1–4 re-run cleanly from a fresh clone - outputs end up under
 `benchmarks/results/`, `benchmarks/figures/`, and `datasets/pareidolia/`.
 The diffusion and regressor stages need a CUDA GPU and are documented in
-[`benchmarks/diffusion/README.md`](benchmarks/diffusion/README.md) and
-[`benchmarks/regressor/README.md`](benchmarks/regressor/README.md).
+[`experiments/diffusion_sweep/README.md`](experiments/diffusion_sweep/README.md) and
+[`experiments/regressor_training/README.md`](experiments/regressor_training/README.md).
 
 ---
 
@@ -227,8 +236,8 @@ The diffusion and regressor stages need a CUDA GPU and are documented in
 
 Asking SDXL for a family name gives weak control of c2. Across 32 families the
 procedural c2 predicts the diffusion c2 at Spearman ρ = 0.14
-([`benchmarks/diffusion/`](benchmarks/diffusion/), 320 RealVisXL images). The
-work in [`benchmarks/regressor/`](benchmarks/regressor/) therefore conditions
+([`experiments/diffusion_sweep/`](experiments/diffusion_sweep/), 320 RealVisXL images). The
+work in [`fractalism/control/`](fractalism/control/) therefore conditions
 generation on the cumulants directly.
 
 | approach | status | result |
@@ -245,11 +254,11 @@ sparse structure sits on smooth ground (smoke, frost, ferrofluid, creatures).
 Result documents:
 
 - [`benchmarks/diffusion/out/report/REPORT.md`](benchmarks/diffusion/out/report/REPORT.md), diffusion sweep and c2 per family
-- [`benchmarks/regressor/RESULTS.md`](benchmarks/regressor/RESULTS.md) and [`NIGHT_LOG.md`](benchmarks/regressor/NIGHT_LOG.md), regressor and guidance
-- [`benchmarks/regressor/PHASE_B.md`](benchmarks/regressor/PHASE_B.md), ControlNet fine-tune design, result and diagnosis
-- [`benchmarks/regressor/APPLICATIONS.md`](benchmarks/regressor/APPLICATIONS.md), capability matrix with research and art uses
-- [`benchmarks/regressor/FEASIBILITY.md`](benchmarks/regressor/FEASIBILITY.md), what each substrate reaches
-- [`benchmarks/percept_embedding/README.md`](benchmarks/percept_embedding/README.md), percept embedding at fixed (c1, c2)
+- [`experiments/regressor_training/RESULTS.md`](experiments/regressor_training/RESULTS.md) and [`NIGHT_LOG.md`](experiments/regressor_training/NIGHT_LOG.md), regressor and guidance
+- [`experiments/controlnet/PHASE_B.md`](experiments/controlnet/PHASE_B.md), ControlNet fine-tune design, result and diagnosis
+- [`experiments/creative/APPLICATIONS.md`](experiments/creative/APPLICATIONS.md), capability matrix with research and art uses
+- [`experiments/feasibility_atlas/FEASIBILITY.md`](experiments/feasibility_atlas/FEASIBILITY.md), what each substrate reaches
+- [`experiments/percept_embedding/README.md`](experiments/percept_embedding/README.md), percept embedding at fixed (c1, c2)
 
 The labelled corpus, trained weights (`latent_model.pt`, the ControlNet
 checkpoint) and generated images are gitignored and stay on the GPU

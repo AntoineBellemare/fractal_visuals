@@ -54,7 +54,8 @@ datasets/_scratch/
 benchmarks/diffusion/out/*/
 !benchmarks/diffusion/out/report/
 
-# Regressor corpus + weights + run artifacts. The corpus is machine-specific
+# Regressor corpus + weights + run artifacts (fractalism.control.paths.RUNS).
+# The code lives in fractalism/control/ and experiments/. The corpus is machine-specific
 # (absolute macro-photo paths) and everything here is reproducible from the scripts,
 # so we track only the code + PLAN/README, not the heavy/per-run outputs.
 benchmarks/regressor/corpus/
