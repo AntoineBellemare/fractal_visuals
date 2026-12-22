@@ -25,9 +25,9 @@ Design rules discovered along the way (see README):
 from __future__ import annotations
 import numpy as np
 
-from .generators import (_fractional_field, _power_law_filter, _normalize01,
+from .core import (_fractional_field, _power_law_filter, _normalize01,
                          _radial_freq, mbm_blend)
-from .quantify import mfdfa_2d, spectrum_summary
+from ..measure.quantify import mfdfa_2d, spectrum_summary
 
 
 # ---------------------------------------------------------------------------

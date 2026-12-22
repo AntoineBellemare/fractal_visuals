@@ -19,7 +19,7 @@ import numpy as np
 from numpy.random import default_rng
 from scipy.ndimage import gaussian_filter
 
-from .generators import _normalize01
+from .core import _normalize01
 
 __all__ = ["de_jong_attractor", "ATTRACTOR_FAMILIES"]
 

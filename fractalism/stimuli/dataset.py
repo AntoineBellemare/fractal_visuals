@@ -15,21 +15,21 @@ import csv
 import math
 import numpy as np
 
-from . import (textures, fluids, clouds, bark, fire, metal, levy,
+from ..generators import (textures, fluids, clouds, bark, fire, metal, levy,
                 wavelet_cascade, attractors, interference)
-from .textures import ROCK_FAMILIES
-from .fluids import FLUID_FAMILIES
-from .clouds import CLOUD_FAMILIES
-from .fluids import CX_FLUIDS
-from .bark import BARK_FAMILIES
-from .fire import FIRE_FAMILIES
-from .metal import METAL_FAMILIES
-from .levy import LEVY_FAMILIES
-from .wavelet_cascade import WAVELET_FAMILIES
-from .attractors import ATTRACTOR_FAMILIES
-from .interference import INTERFERENCE_FAMILIES
-from .flagships import punch
-from .quantify import wavelet_leaders_2d, mfdfa_2d, spectrum_summary
+from ..generators.textures import ROCK_FAMILIES
+from ..generators.fluids import FLUID_FAMILIES
+from ..generators.clouds import CLOUD_FAMILIES
+from ..generators.fluids import CX_FLUIDS
+from ..generators.bark import BARK_FAMILIES
+from ..generators.fire import FIRE_FAMILIES
+from ..generators.metal import METAL_FAMILIES
+from ..generators.levy import LEVY_FAMILIES
+from ..generators.wavelet_cascade import WAVELET_FAMILIES
+from ..generators.attractors import ATTRACTOR_FAMILIES
+from ..generators.interference import INTERFERENCE_FAMILIES
+from ..generators.flagships import punch
+from ..measure.quantify import wavelet_leaders_2d, mfdfa_2d, spectrum_summary
 
 __all__ = ["build_dataset", "validate_dataset", "generate"]
 
@@ -38,7 +38,7 @@ def generate(family, n=256, complexity=None, seed=None, allow_retired=False):
     """Generate one raw [0,1] stimulus for any rock, cloud, fluid, or bark family.
 
     Retired families raise RetiredFamilyError naming their replacement, rather than falling
-    through to a bare AttributeError from getattr(textures, ...) — see fractalism/retired.py.
+    through to a bare AttributeError from getattr(textures, ...) — see fractalism/stimuli/retired.py.
     Pass allow_retired=True to transparently redirect an aliased name to its replacement.
     """
     from .retired import resolve_family

@@ -52,7 +52,7 @@ CONTROLS = {"gneiss", "warped_fbm"}
 # Fail fast and loudly if this list ever drifts onto a retired family again.
 # `stratified`, `cloud_mrw` and `choppy` sat here unnoticed after commit af17c50
 # pruned them, and 17 of the 106 shipped stimuli were built from names that no
-# longer generate. See fractalism/retired.py.
+# longer generate. See fractalism/stimuli/retired.py.
 for _dom, _fams in CURATED.items():
     mf.validate_families(_fams)
 

@@ -17,7 +17,7 @@ Three families covering distinct rust morphologies:
                    Inverse polarity of rust_pitted: bright concentrations on
                    dark, not dark pits on bright. cx grows bead density.
 
-All return [0, 1] floats; display with fractalism.flagships.punch and colorize
+All return [0, 1] floats; display with fractalism.generators.flagships.punch and colorize
 with the FAMILY_PALETTES entries (rust_oxide / corrosion_grit / ferric_dew).
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ import numpy as np
 from numpy.random import default_rng
 from scipy.ndimage import gaussian_filter, zoom
 
-from .generators import _normalize01
+from .core import _normalize01
 
 __all__ = ["rust_bloom", "rust_pitted", "rust_dewy", "METAL_FAMILIES"]
 

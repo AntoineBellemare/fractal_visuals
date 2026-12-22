@@ -5,7 +5,7 @@ The conditioning for Phase B is a MEASUREMENT OF THE TARGET IMAGE, which is what
 "conditioning cumulants == target cumulants" an identity rather than an approximation
 (and so kills the img2img fade trap).
 
-Method: run the SAME wavelet-leader transform as fractalism.quantify.wavelet_leaders_2d
+Method: run the SAME wavelet-leader transform as fractalism.measure.quantify.wavelet_leaders_2d
 (db3, periodization, 3x3 max filter + child-max propagation), but replace the GLOBAL
 mean/var of log-leaders at each scale with a BOX-FILTERED LOCAL mean/var, then regress
 across scales per cell using the SAME j_fit. Cost: one DWT + a few box filters.
@@ -40,7 +40,7 @@ C2_LO, C2_HI = -1.8, 0.4
 
 
 def leaders(img, wavelet="db3", jmax=None):
-    """Wavelet leaders, finest (j=1) first — identical to fractalism.quantify."""
+    """Wavelet leaders, finest (j=1) first — identical to fractalism.measure.quantify."""
     img = np.asarray(img, float)
     n = min(img.shape)
     J = max(3, (int(np.log2(n)) - 3) if jmax is None else jmax)

@@ -10,7 +10,7 @@ Three families with drastically different spatial silhouettes:
   volcanic_fissure -- meandering vertical cracks pouring fire upward through
                       a dark mass; cx grows the fissure count.
 
-All return [0,1] floats; display with fractalism.flagships.punch.
+All return [0,1] floats; display with fractalism.generators.flagships.punch.
 
 Bounzaï-validated (june 2026) out of {inferno_field, firestorm, wildfire_ridge,
 plasma_corona, lava_pool, volcanic_fissure}.
@@ -21,7 +21,7 @@ from numpy.random import default_rng
 from scipy.ndimage import gaussian_filter, map_coordinates, zoom
 from scipy.spatial import cKDTree
 
-from .generators import _normalize01
+from .core import _normalize01
 
 __all__ = ["firestorm", "lava_pool", "volcanic_fissure", "FIRE_FAMILIES"]
 

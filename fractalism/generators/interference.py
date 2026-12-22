@@ -21,7 +21,7 @@ from __future__ import annotations
 import numpy as np
 from numpy.random import default_rng
 
-from .generators import _normalize01
+from .core import _normalize01
 
 __all__ = ["wave_interference", "INTERFERENCE_FAMILIES"]
 

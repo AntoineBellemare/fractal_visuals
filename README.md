@@ -107,7 +107,7 @@ and the per-family complexity-knob ranking at
 
 ## Multifractality estimators
 
-Two complementary 2D estimators ship in [`fractalism.quantify`](fractalism/quantify.py):
+Two complementary 2D estimators ship in [`fractalism.measure.quantify`](fractalism/measure/quantify.py):
 
 - `wavelet_leaders_2d(image)` -> log-cumulants **c1** (~ dominant Holder exponent
   / Hurst) and **c2** (intermittency: c2 ~ 0 monofractal, more negative = more
@@ -171,7 +171,7 @@ Stim filenames encode the domain (`r`/`c`/`f`) + a serial index + family, e.g.
 17 of the 106 stimuli come from families retired after the set was built
 (stratified, cloud_mrw, choppy). `mf.generate(..., allow_retired=True)`
 redirects those names to their replacements, and
-[`fractalism/retired.py`](fractalism/retired.py) records every retirement.
+[`fractalism/stimuli/retired.py`](fractalism/stimuli/retired.py) records every retirement.
 
 ### Crossed c1 × c2 rock set
 
