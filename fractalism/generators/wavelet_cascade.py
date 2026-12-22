@@ -27,7 +27,7 @@ this family just gives you a much shorter path to a chosen c2.
 from __future__ import annotations
 import numpy as np
 
-from .generators import _normalize01
+from .core import _normalize01
 from .flagships import multifractal_cloud
 
 __all__ = ["prescribed_cascade", "WAVELET_FAMILIES"]

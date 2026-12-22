@@ -26,7 +26,7 @@ from numpy.random import default_rng
 from scipy.ndimage import zoom
 from scipy.stats import levy_stable
 
-from .generators import _normalize01
+from .core import _normalize01
 
 __all__ = ["universal_cascade", "LEVY_FAMILIES"]
 

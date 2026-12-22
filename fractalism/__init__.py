@@ -9,11 +9,15 @@ Three process-based organic generators:
 Natural-surface textures for pareidolia (rock / marble / agate / cracked stone):
     from fractalism import rock_texture, marble, agate, weathered, granite, cellular_stone
 """
-from . import generators, quantify, descriptors, stimuli, flagships, organic, textures, fluids, dataset, clouds, bark, fire, metal, modulations, levy, wavelet_cascade, attractors, interference, cloudscape as _cloudscape_mod
-from .flagships import (multifractal_cloud, multifractional, punch,
+from . import generators, measure, stimuli
+from .generators import (flagships, organic, textures, fluids, clouds, bark, fire, metal,
+                         modulations, levy, wavelet_cascade, attractors, interference)
+from .measure import quantify, descriptors
+from .stimuli import dataset, retired
+from .generators.flagships import (multifractal_cloud, multifractional, punch,
                         complexity, sample_battery)
-from .organic import dla, stir_and_fold, branching_network
-from .textures import (rock_texture, marble, agate, weathered, granite,
+from .generators.organic import dla, stir_and_fold, branching_network
+from .generators.textures import (rock_texture, marble, agate, weathered, granite,
                        cellular_stone, colorize, list_palettes, PALETTES,
                        colorize_natural, NATURAL_PALETTES,
                        colorize_for_family, FAMILY_PALETTES,
@@ -23,27 +27,27 @@ from .textures import (rock_texture, marble, agate, weathered, granite,
                        serpentinite, veined, complexity_range,
                        flow_banded, schist, chert, serpentinite, veined,
                        ROCK_FAMILIES, COMPLEX_FAMILIES)
-from .fluids import (eddies, vorticity, plume, curl_weave, dye_diffusion,
+from .generators.fluids import (eddies, vorticity, plume, curl_weave, dye_diffusion,
                      rheoscopic, FLUID_FAMILIES, CX_FLUIDS)
-from .cloudscape import cloudscape, SKY_PALETTES
-from .clouds import (cascade_lognormal, billow, cirrus, ridged,
+from .generators.cloudscape import cloudscape, SKY_PALETTES
+from .generators.clouds import (cascade_lognormal, billow, cirrus, ridged,
                      warped_fbm, cloud_multifractional, billow_smoke,
                      CLOUD_FAMILIES)
-from .bark import burled_oak, riven_oak, BARK_FAMILIES
-from .fire import firestorm, lava_pool, volcanic_fissure, FIRE_FAMILIES
-from .metal import rust_bloom, rust_pitted, rust_dewy, METAL_FAMILIES
-from .modulations import symmetrize
-from .levy import universal_cascade, LEVY_FAMILIES
-from .wavelet_cascade import prescribed_cascade, WAVELET_FAMILIES
-from .attractors import de_jong_attractor, ATTRACTOR_FAMILIES
-from .interference import wave_interference, INTERFERENCE_FAMILIES
-from .dataset import build_dataset, validate_dataset, generate
-from .retired import (RETIRED, DROPPED, RetiredFamilyError, is_retired,
+from .generators.bark import burled_oak, riven_oak, BARK_FAMILIES
+from .generators.fire import firestorm, lava_pool, volcanic_fissure, FIRE_FAMILIES
+from .generators.metal import rust_bloom, rust_pitted, rust_dewy, METAL_FAMILIES
+from .generators.modulations import symmetrize
+from .generators.levy import universal_cascade, LEVY_FAMILIES
+from .generators.wavelet_cascade import prescribed_cascade, WAVELET_FAMILIES
+from .generators.attractors import de_jong_attractor, ATTRACTOR_FAMILIES
+from .generators.interference import wave_interference, INTERFERENCE_FAMILIES
+from .stimuli.dataset import build_dataset, validate_dataset, generate
+from .stimuli.retired import (RETIRED, DROPPED, RetiredFamilyError, is_retired,
                       replacement_for, resolve_family, validate_families)
-from .quantify import wavelet_leaders_2d
-from .quantify import (mfdfa_2d, moments_2d, legendre, spectrum_summary,
+from .measure.quantify import wavelet_leaders_2d
+from .measure.quantify import (mfdfa_2d, moments_2d, legendre, spectrum_summary,
                        box_count_support, local_fd_map, heterogeneity)
-from .descriptors import (directional_hurst, anisotropy_index, subband_anisotropy,
+from .measure.descriptors import (directional_hurst, anisotropy_index, subband_anisotropy,
                           autocorr_radial, coherence_length, integral_length,
                           local_c2_map, heterogeneity_full, feature_vector)
 

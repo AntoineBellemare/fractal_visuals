@@ -19,7 +19,7 @@ import numpy as np
 from scipy.ndimage import map_coordinates, gaussian_filter, distance_transform_edt
 from scipy.spatial import cKDTree
 
-from .generators import _normalize01
+from .core import _normalize01
 
 
 # ---------------------------------------------------------------------------

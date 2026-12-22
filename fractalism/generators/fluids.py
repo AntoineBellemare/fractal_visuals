@@ -12,7 +12,7 @@ for display and colorize_natural() for colour.
 import numpy as np
 from scipy.ndimage import map_coordinates, gaussian_filter
 
-from .generators import _normalize01, _fractional_field
+from .core import _normalize01, _fractional_field
 
 __all__ = ["eddies", "vorticity", "plume", "curl_weave", "dye_diffusion",
            "rheoscopic", "FLUID_FAMILIES", "CX_FLUIDS"]

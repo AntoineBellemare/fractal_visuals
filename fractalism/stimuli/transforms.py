@@ -16,7 +16,7 @@ battery design
 
 from __future__ import annotations
 import numpy as np
-from . import generators as G
+from .. import generators as G
 
 
 def hist_equalize(img):

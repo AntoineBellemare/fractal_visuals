@@ -1,6 +1,6 @@
 """
 Quick-look figures for the two new toolbox pieces:
-  - fractalism.levy: universal (Levy/Schertzer-Lovejoy) multifractal cascade
+  - fractalism.generators.levy: universal (Levy/Schertzer-Lovejoy) multifractal cascade
   - fractalism.symmetrize: symmetry-imposition modulation
 
 Outputs:

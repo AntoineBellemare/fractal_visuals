@@ -28,13 +28,13 @@ mf.validate_dataset('out/manifest.csv', out_fig='val.png', value='c2')  # per-fa
 
 `mf.generate(family, n, complexity, seed)` dispatches across all three domains.
 
-## Flagships (fractalism.flagships)
+## Flagships (fractalism.generators.flagships)
 - `multifractal_cloud(n, granularity, multifractality, smooth, seed, raw)` — 2D MRW,
   genuinely multifractal cloud field.
 - `multifractional(n, fd_center, fd_range, scale, seed)` — within-image varying FD.
 - `punch(field, low, high, strength)` — display transform.
 
-## Measuring multifractality (fractalism.quantify)
+## Measuring multifractality (fractalism.measure.quantify)
 - `wavelet_leaders_2d(image, wavelet='db3')` -> log-cumulants **c1** (~dominant Holder
   exponent / spectrum peak) and **c2** (intermittency: c2≈0 monofractal, more negative
   = more multifractal). This is the ROBUST, monotonic readout — prefer it.
@@ -58,9 +58,14 @@ Stacked-sphere (metaball) cumulus with diffuse + AO lighting over a sky gradient
 controlled stimuli use the abstract `clouds.py` families.
 
 ## Module map
-generators.py (fBm/normalize core) · flagships.py · textures.py (rocks) ·
-clouds.py · fluids.py · cloudscape.py (renderer) · quantify.py (c1/c2, MFDFA) ·
-dataset.py (build/validate/generate) · organic.py · stimuli.py · demo.py · README.md
+- `generators/` holds `core.py` (fBm and normalisation), `flagships.py`, and one module per
+  domain: `textures.py` (rocks), `clouds.py`, `fluids.py`, `bark.py`, `fire.py`, `metal.py`,
+  `levy.py`, `wavelet_cascade.py`, `attractors.py`, `interference.py`, `organic.py`,
+  `modulations.py`, `cloudscape.py` (renderer).
+- `measure/` holds `quantify.py` (c1/c2, MFDFA) and `descriptors.py`.
+- `stimuli/` holds `dataset.py` (build/validate/generate), `transforms.py` and `retired.py`.
+- `demo.py` and `README.md` sit at the package root. The flat API (`mf.marble`,
+  `mf.wavelet_leaders_2d`) is unchanged.
 
 ## Open threads (suggested next work)
 1. **c2-balanced cross-domain emitter**: target a grid of measured-c2 bins across

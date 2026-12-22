@@ -9,7 +9,7 @@ families in `clouds.py` for controlled multifractal pareidolia stimuli.
 import numpy as np
 from scipy.ndimage import gaussian_filter
 
-from .generators import _normalize01
+from .core import _normalize01
 from .clouds import _cascade, _fracint
 
 __all__ = ["cloudscape", "SKY_PALETTES"]

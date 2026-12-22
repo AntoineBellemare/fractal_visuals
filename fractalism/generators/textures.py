@@ -20,7 +20,7 @@ import numpy as np
 from scipy.ndimage import map_coordinates, gaussian_filter, zoom
 from scipy.spatial import cKDTree
 
-from .generators import _normalize01, _fractional_field
+from .core import _normalize01, _fractional_field
 from .flagships import multifractal_cloud
 
 

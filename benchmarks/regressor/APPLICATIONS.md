@@ -55,8 +55,8 @@ ground* (dendrites, spikes, wisps).
 | tool | what it does | file |
 |---|---|---|
 | **Procedural generators** | **40** natural-texture families (rock, cloud, fluid, fire, metal, bark, attractor…) | `fractalism/` |
-| **Exact synthesis** | `prescribed_cascade(c1_target, c2_target)` → a field with *exactly* those cumulants | `fractalism/wavelet_cascade.py` |
-| **Estimator** | `wavelet_leaders_2d(field)` → (c1, c2); the ground truth | `fractalism/quantify.py` |
+| **Exact synthesis** | `prescribed_cascade(c1_target, c2_target)` → a field with *exactly* those cumulants | `fractalism/generators/wavelet_cascade.py` |
+| **Estimator** | `wavelet_leaders_2d(field)` → (c1, c2); the ground truth | `fractalism/measure/quantify.py` |
 | **Joint regressor** | reads (c1, c2) from any image in one forward pass off the SDXL VAE latent | `joint_regressor.py`, `joint_model.pt` |
 | **Classifier guidance** | steers SDXL generation toward a target (c1, c2) | `joint_montage.py` |
 | **MF-scaffold** | procedural field as img2img init — imposes structure on flat substrates | `mf_scaffold.py` |
