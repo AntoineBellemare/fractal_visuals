@@ -23,6 +23,9 @@ dev = ["pytest"]
 [tool.setuptools.packages.find]
 include = ["fractalism*"]
 
+[tool.setuptools.package-data]
+"fractalism.generators" = ["*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "tests"]

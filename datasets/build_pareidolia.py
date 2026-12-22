@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 import fractalism as mf
 
 
-# --- Curated set (same as benchmarks/make_figures.py) ---
+# --- Curated set (same as experiments/validation/make_figures.py) ---
 CURATED = {
     "rock": ["marble", "agate", "weathered", "granite", "vesicular", "turbulent",
              "schist", "serpentinite", "flow_banded", "convoluted", "gneiss"],
