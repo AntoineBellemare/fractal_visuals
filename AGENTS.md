@@ -65,7 +65,8 @@ controlled stimuli use the abstract `clouds.py` families.
 - `measure/` holds `quantify.py` (c1/c2, MFDFA), `descriptors.py` and `local_cumulants.py`.
 - `control/` holds the diffusion side: `corpus.py`, the pixel, latent, joint and noise-aware
   regressors, `guidance.py`, `joint_guidance.py`, `scaffold.py`, `controlnet.py`,
-  `spatial_field.py`, `paths.py` and `prompt_banks/`. It needs the `diffusion` extra and is
+  `spatial_field.py`, `paths.py` and `prompt_banks/`. `spectral_generators.py` and
+  `phase_optimizer.py` fit Fourier phases to any objective at a fixed 1/f^beta slope. It needs the `diffusion` extra and is
   imported on demand. Run a module with `python -m fractalism.control.<name>`.
 - `experiments/` (repo root) holds the scripts that use the package, one folder per question.
   Run artefacts stay under `benchmarks/regressor/`, or under `FRACTALISM_RUNS` when it is set.
