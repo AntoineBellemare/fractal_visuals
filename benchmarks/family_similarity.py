@@ -31,7 +31,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 OUT_FIG_MAIN = ROOT / "benchmarks" / "figures" / "33_similarity_matrix.png"
 OUT_FIG_PERCX = ROOT / "benchmarks" / "figures" / "34_similarity_per_cx.png"

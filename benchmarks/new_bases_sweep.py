@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 # DLA is the slow one; keep n moderate and seeds count modest for it
 N = 320

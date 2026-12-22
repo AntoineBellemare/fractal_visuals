@@ -43,5 +43,5 @@ fields are therefore stored as float `.npy`; only genuine photos are read as 8-b
 
 ## Dependencies
 
-`build_corpus.py` / `check_c2_invariance.py`: numpy, scipy, pywt, pandas, Pillow, mfractal
+`build_corpus.py` / `check_c2_invariance.py`: numpy, scipy, pywt, pandas, Pillow, fractalism
 (CPU only). `train_stage1.py`: + torch, transformers (GPU).

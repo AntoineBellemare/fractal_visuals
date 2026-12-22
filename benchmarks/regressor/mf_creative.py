@@ -24,7 +24,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
-import mfractal as mf                                              # noqa: E402
+import fractalism as mf                                              # noqa: E402
 from mf_controlnet import build_pipe, generate, field_to_control, DEFAULT_CN  # noqa: E402
 
 N = 1024

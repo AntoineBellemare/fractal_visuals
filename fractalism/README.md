@@ -1,11 +1,11 @@
-# mfractal — multifractal & multifractional stimuli for pareidolia research
+# fractalism — multifractal & multifractional stimuli for pareidolia research
 
 Generate and quantify 2D fields with controlled higher-order structure, as
 successors to the monofractal 1/f stimuli in *Processing visual ambiguity in
 fractal patterns* (iScience 2022). Dependencies: numpy, scipy, matplotlib.
 
 ```python
-from mfractal import multifractal_cloud, multifractional, punch
+from fractalism import multifractal_cloud, multifractional, punch
 img = punch(multifractal_cloud(multifractality=1.2, seed=0))   # flagship 2
 img = multifractional(fd_center=2.5, fd_range=1.4, seed=0)     # flagship 1
 ```
@@ -189,7 +189,7 @@ measured Delta_alpha is noisy per image -- generate across seeds and bin by the
 measured Delta_alpha when building matched experimental conditions.
 
 ### Liquid / turbulence patterns (fluids module)
-`from mfractal import FLUID_FAMILIES, eddies, plume, whirlpool, ink, filaments, kelvin_helmholtz`
+`from fractalism import FLUID_FAMILIES, eddies, plume, whirlpool, ink, filaments, kelvin_helmholtz`
 A divergence-free velocity field is built from a superposition of power-law vortices
 (stream function psi = inverse-Laplacian of vorticity, velocity = curl psi) and a
 multifractal dye is advected through it semi-Lagrangianly -- fluid-like flow carrying
@@ -234,7 +234,7 @@ leaders (pymultifracs) and many seeds; treat complexity as the reliable generati
 control.
 
 ### Dataset builder + multifractal validation (dataset module)
-`from mfractal import build_dataset, validate_dataset, generate, wavelet_leaders_2d`
+`from fractalism import build_dataset, validate_dataset, generate, wavelet_leaders_2d`
 - build_dataset(out_dir, families, complexities, seeds, n, estimator='wavelet') sweeps
   family x complexity x seed, saves a PNG per stimulus, and writes manifest.csv with
   per-image measurements. Rock families take `complexity`; fluids do not.
@@ -254,7 +254,7 @@ monofractal (control). But for the cellular / vein / banded families
 the MEASURED c2, not by the nominal complexity value.
 
 ### Cloud families (clouds module)
-`from mfractal import CLOUD_FAMILIES`  -- 8 families, each name(n, seed, complexity):
+`from fractalism import CLOUD_FAMILIES`  -- 8 families, each name(n, seed, complexity):
 cascade_lognormal, stratified, billow, cirrus, ridged, warped_fbm, mf_cloud, multifractional.
 complexity in [0,1] runs simple->intricate with brightness held roughly constant.
 
@@ -272,7 +272,7 @@ Clouds are integrated into build_dataset / validate_dataset (type='cloud'); gene
 n, complexity, seed) dispatches rocks, fluids, and clouds.
 
 ### Cloud families (clouds module)
-`from mfractal import CLOUD_FAMILIES` plus the 8 generators. Each takes
+`from fractalism import CLOUD_FAMILIES` plus the 8 generators. Each takes
 `family(n=512, seed=None, complexity=0.5)`; complexity in [0,1] runs simple ->
 intricate with brightness held roughly constant (auto-gamma), so intricacy reads
 as structure not darkness.
@@ -293,7 +293,7 @@ warped_fbm and ridged are the (near-)monofractal anchors; cloud_mrw spans the wi
 multifractality. Two families (warped_fbm, ridged) are intentionally ~monofractal.
 
 ### Fluids module (revised)
-`from mfractal import FLUID_FAMILIES, CX_FLUIDS`. Seven families:
+`from fractalism import FLUID_FAMILIES, CX_FLUIDS`. Seven families:
   eddies, vorticity, plume   real 2D Navier-Stokes sims (vorticity form); eddies/plume
                              are passive-scalar mixing, vorticity is the vorticity field.
                              Take (n, seed) only. MULTIFRACTAL turbulent mixing.

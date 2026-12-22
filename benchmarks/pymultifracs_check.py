@@ -1,12 +1,12 @@
 """
-Independent cross-check of mfractal.wavelet_leaders_2d against pymultifracs
+Independent cross-check of fractalism.wavelet_leaders_2d against pymultifracs
 (Wendt/Abry-style log-cumulants c1, c2). Both implementations target the same
 estimator family, so they should agree directionally on which families are
 multifractal (c2 << 0) vs monofractal (c2 ~ 0).
 
 We use the 1D log-cumulant from pymultifracs on row + column slices and average;
 that gives an independent multifractal signature without depending on the
-internal mfractal implementation. The point is not exact numerical agreement
+internal fractalism implementation. The point is not exact numerical agreement
 (different wavelet, different leader construction, different j-range) but
 agreement on the RANK of families by multifractality.
 
@@ -29,7 +29,7 @@ from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 OUT_CSV = ROOT / "benchmarks" / "results" / "pymultifracs_check.csv"
 OUT_FIG = ROOT / "benchmarks" / "figures" / "07_pymultifracs_check.png"
@@ -115,7 +115,7 @@ def main():
     df.to_csv(OUT_CSV, index=False)
     print(f"\nWrote {OUT_CSV.relative_to(ROOT)}")
 
-    # Rank correlation between mfractal c2 and pymultifracs c2
+    # Rank correlation between fractalism c2 and pymultifracs c2
     valid = df.dropna(subset=["mf_c2", "pymf_c2"])
     rho, p = spearmanr(valid.mf_c2, valid.pymf_c2)
     pearson = np.corrcoef(valid.mf_c2, valid.pymf_c2)[0, 1]
@@ -131,7 +131,7 @@ def main():
                         xytext=(3, 3), textcoords="offset points", color=color[dom])
     ax.axhline(0, color="k", lw=0.5, alpha=0.4)
     ax.axvline(0, color="k", lw=0.5, alpha=0.4)
-    ax.set_xlabel("c2 — mfractal.wavelet_leaders_2d (full 2D wavelet leaders)")
+    ax.set_xlabel("c2 — fractalism.wavelet_leaders_2d (full 2D wavelet leaders)")
     ax.set_ylabel("c2 — pymultifracs 1D, averaged over slices")
     ax.set_title(f"Cross-estimator agreement on c2  (Spearman rho={rho:+.3f}, Pearson={pearson:+.3f})")
     ax.legend(loc="lower right")

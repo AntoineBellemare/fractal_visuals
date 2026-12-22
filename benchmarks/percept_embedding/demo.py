@@ -19,8 +19,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
-import mfractal as mf                                                # noqa: E402
-from mfractal import punch                                          # noqa: E402
+import fractalism as mf                                                # noqa: E402
+from fractalism import punch                                          # noqa: E402
 from embed import (luminance_embed, wavelet_embed, lock_c1,         # noqa: E402
                    embed_percept, measure, _radial_k)
 from percepts import face_mask, tree_image                          # noqa: E402

@@ -1,13 +1,13 @@
 """
-mfractal: generate and quantify multifractal / multifractional 2D fields
+fractalism: generate and quantify multifractal / multifractional 2D fields
 for pareidolia stimulus research.
 
 Two flagships (spectral, full-brightness):
-    from mfractal import multifractal_cloud, multifractional, punch
+    from fractalism import multifractal_cloud, multifractional, punch
 Three process-based organic generators:
-    from mfractal import dla, stir_and_fold, branching_network
+    from fractalism import dla, stir_and_fold, branching_network
 Natural-surface textures for pareidolia (rock / marble / agate / cracked stone):
-    from mfractal import rock_texture, marble, agate, weathered, granite, cellular_stone
+    from fractalism import rock_texture, marble, agate, weathered, granite, cellular_stone
 """
 from . import generators, quantify, descriptors, stimuli, flagships, organic, textures, fluids, dataset, clouds, bark, fire, metal, modulations, levy, wavelet_cascade, attractors, interference, cloudscape as _cloudscape_mod
 from .flagships import (multifractal_cloud, multifractional, punch,

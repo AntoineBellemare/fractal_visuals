@@ -7,7 +7,7 @@ and *what replaced it* was recorded in `benchmarks/make_figures.py` — a figure
 nothing else in the repo could consult it. The result: `datasets/build_pareidolia.py` still lists
 three retired families, and `mf.generate` fails on them with a bare
 
-    AttributeError: module 'mfractal.textures' has no attribute 'choppy'
+    AttributeError: module 'fractalism.textures' has no attribute 'choppy'
 
 thrown from deep inside a generation loop, hours in. 17 of the 106 stimuli in
 `datasets/pareidolia/` were built from those names.

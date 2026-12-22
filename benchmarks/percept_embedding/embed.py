@@ -37,7 +37,7 @@ import pywt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf  # noqa: E402
+import fractalism as mf  # noqa: E402
 
 LEVELS = 5
 KEEP_FINE = 2

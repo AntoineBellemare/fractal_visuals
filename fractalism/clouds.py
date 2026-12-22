@@ -16,7 +16,7 @@ Families and what their complexity axis does:
   cloud_multifractional flagship multifractional (within-image varying FD), wrapped.
 
 Reliable multifractality readout is the wavelet-leader c2
-(mfractal.quantify.wavelet_leaders_2d); bin experimental stimuli by MEASURED c2.
+(fractalism.quantify.wavelet_leaders_2d); bin experimental stimuli by MEASURED c2.
 """
 import numpy as np
 from numpy.random import default_rng

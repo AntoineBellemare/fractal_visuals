@@ -22,7 +22,7 @@ intermittency.
 | balance                  | family-stratified  | c2-stratified (~250 imgs per c2 bin)  |
 | range                    | [-1.0, -0.02] ✓    | same span, but evenly filled  |
 | diversity per c2         | low                | many distinct visual categories per c2 |
-| conditioning signal      | global c2 scalar   | dense local map (e.g. `mfractal.local_fd_map` or sliding-window c2) |
+| conditioning signal      | global c2 scalar   | dense local map (e.g. `fractalism.local_fd_map` or sliding-window c2) |
 
 The 320-set is a good **prior** on the prompt→c2 mapping. We can re-use it to
 choose prompts that hit underrepresented c2 ranges in the next phase.
@@ -34,7 +34,7 @@ choose prompts that hit underrepresented c2 ranges in the next phase.
 - Download the Describable Textures Dataset (5640 photoreal texture images,
   47 categories). Resize to 1024 × 1024, convert to grayscale for analysis
   (keep RGB for training).
-- Run `mfractal.wavelet_leaders_2d` on each → per-image c2.
+- Run `fractalism.wavelet_leaders_2d` on each → per-image c2.
 - Bin into 20 bins across [-1.0, 0.0]. Inspect coverage.
 
 **Path A: targeted SDXL generation (~8 h GPU).**

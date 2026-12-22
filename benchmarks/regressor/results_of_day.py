@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
-import mfractal as mf                                                   # noqa: E402
+import fractalism as mf                                                   # noqa: E402
 RES = ROOT / "benchmarks" / "results"
 OUT = ROOT / "benchmarks" / "figures" / "60_results_of_day.png"
 

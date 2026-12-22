@@ -26,7 +26,7 @@ Design decisions (measured, not assumed -- see MEASUREMENT NOTES below)
   `--stage check` to reproduce that comparison.
 * generate() + wavelet_leaders_2d() are deterministic: regenerating manifest rows
   reproduces their stored c1/c2 to 4 decimals. So a pool row IS the stimulus.
-* Three families listed in build_pareidolia.CURATED no longer exist in mfractal
+* Three families listed in build_pareidolia.CURATED no longer exist in fractalism
   (`stratified`, `cloud_mrw`, `choppy` -> AttributeError). They are excluded and
   reported.
 
@@ -56,14 +56,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 POOL_CSV = ROOT / "datasets" / "reach_pool.csv"
 CHECK_CSV = ROOT / "datasets" / "reach_size_check.csv"
 FIG_PATH = ROOT / "benchmarks" / "figures" / "74_procedural_reachable.png"
 
 # --- Curated families, from datasets/build_pareidolia.py, minus the three that
-#     no longer resolve in mfractal (verified by calling mf.generate on them). ---
+#     no longer resolve in fractalism (verified by calling mf.generate on them). ---
 CURATED_DECLARED = {
     "rock": ["marble", "agate", "weathered", "granite", "vesicular", "turbulent",
              "schist", "serpentinite", "flow_banded", "convoluted", "gneiss"],
@@ -72,7 +72,7 @@ CURATED_DECLARED = {
     "fluid": ["curl_weave", "choppy", "eddies", "vorticity",
               "dye_diffusion", "rheoscopic"],
 }
-DEAD_FAMILIES = ["stratified", "cloud_mrw", "choppy"]  # AttributeError in mfractal
+DEAD_FAMILIES = ["stratified", "cloud_mrw", "choppy"]  # AttributeError in fractalism
 CURATED = {d: [f for f in fams if f not in DEAD_FAMILIES]
            for d, fams in CURATED_DECLARED.items()}
 
@@ -169,7 +169,7 @@ def stage_sweep(n, cx_grid, seeds, slow_seeds, workers):
     print(f"Sweep: {len(jobs)} candidates at n={n}, {workers} workers")
     print(f"  families: {sum(len(v) for v in CURATED.values())} "
           f"({', '.join(f'{d}={len(v)}' for d, v in CURATED.items())})")
-    print(f"  excluded (do not exist in mfractal): {', '.join(DEAD_FAMILIES)}")
+    print(f"  excluded (do not exist in fractalism): {', '.join(DEAD_FAMILIES)}")
     wall = _run_jobs(jobs, POOL_CSV, workers, "sweep")
     print(f"Sweep wall time: {wall:.0f}s -> {POOL_CSV}")
 

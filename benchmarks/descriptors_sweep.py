@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 OUT_CSV = ROOT / "benchmarks" / "results" / "descriptors_manifest.csv"
 FIG_DIR = ROOT / "benchmarks" / "figures"

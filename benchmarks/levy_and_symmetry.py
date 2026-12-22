@@ -1,7 +1,7 @@
 """
 Quick-look figures for the two new toolbox pieces:
-  - mfractal.levy: universal (Levy/Schertzer-Lovejoy) multifractal cascade
-  - mfractal.symmetrize: symmetry-imposition modulation
+  - fractalism.levy: universal (Levy/Schertzer-Lovejoy) multifractal cascade
+  - fractalism.symmetrize: symmetry-imposition modulation
 
 Outputs:
   benchmarks/figures/26_levy_cx_sweep.png       cx sweep, both Levy families
@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 N = 384
 CXS = [0.0, 0.25, 0.5, 0.75, 1.0]

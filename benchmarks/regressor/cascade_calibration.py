@@ -39,7 +39,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
-import mfractal as mf                                            # noqa: E402
+import fractalism as mf                                            # noqa: E402
 
 CALIB_PATH = HERE / "cascade_calibration.json"
 

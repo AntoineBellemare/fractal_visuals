@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "benchmarks" / "diffusion"))
-import mfractal as mf                                              # noqa: E402
+import fractalism as mf                                              # noqa: E402
 from mf_controlnet import build_pipe, generate, field_to_control, DEFAULT_CN  # noqa: E402
 from mf_creative import gradient_field, grad_mask, cascade                 # noqa: E402
 
@@ -49,7 +49,7 @@ def fd_gradient_field(c1_lo, c1_hi, c2, direction, seed=0, n=1024):
     invariant to the affine rescaling the encoder applies, whereas c2 is a VARIANCE and the
     percentile stretch flattens it. So an FD ramp survives the conditioning path that a
     multifractality ramp cannot."""
-    import mfractal as _mf
+    import fractalism as _mf
     import numpy as _np
     lo = _np.asarray(_mf.prescribed_cascade(n=n, seed=seed, c1_target=c1_lo, c2_target=c2), float)
     hi = _np.asarray(_mf.prescribed_cascade(n=n, seed=seed, c1_target=c1_hi, c2_target=c2), float)

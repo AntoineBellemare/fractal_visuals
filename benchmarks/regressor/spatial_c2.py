@@ -63,7 +63,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "benchmarks" / "diffusion"))
-import mfractal as mf                                                    # noqa: E402
+import fractalism as mf                                                    # noqa: E402
 from cascade_calibration import Calibration, measure_field               # noqa: E402
 
 TAIL = ", sharp focus, fine detail, natural light, photorealistic, high resolution, 8K"

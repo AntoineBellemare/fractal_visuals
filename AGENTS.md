@@ -1,4 +1,4 @@
-# mfractal — agent guide
+# fractalism — agent guide
 
 Procedural generator of **multifractal pareidolia stimuli** across three natural
 domains (rocks, clouds, liquids), plus the code to **measure** their multifractality
@@ -7,7 +7,7 @@ Python (numpy, scipy, matplotlib; pywavelets optional for the c2 validator).
 
 ## Quickstart
 ```python
-import mfractal as mf
+import fractalism as mf
 img  = mf.marble(512, seed=1, complexity=0.7)          # one stimulus, complexity in [0,1]
 disp = mf.punch(img)                                   # percentile-clip + tanh for display
 c    = mf.wavelet_leaders_2d(img)                       # {'c1':..., 'c2':...}  c2<0 = multifractal
@@ -28,13 +28,13 @@ mf.validate_dataset('out/manifest.csv', out_fig='val.png', value='c2')  # per-fa
 
 `mf.generate(family, n, complexity, seed)` dispatches across all three domains.
 
-## Flagships (mfractal.flagships)
+## Flagships (fractalism.flagships)
 - `multifractal_cloud(n, granularity, multifractality, smooth, seed, raw)` — 2D MRW,
   genuinely multifractal cloud field.
 - `multifractional(n, fd_center, fd_range, scale, seed)` — within-image varying FD.
 - `punch(field, low, high, strength)` — display transform.
 
-## Measuring multifractality (mfractal.quantify)
+## Measuring multifractality (fractalism.quantify)
 - `wavelet_leaders_2d(image, wavelet='db3')` -> log-cumulants **c1** (~dominant Holder
   exponent / spectrum peak) and **c2** (intermittency: c2≈0 monofractal, more negative
   = more multifractal). This is the ROBUST, monotonic readout — prefer it.

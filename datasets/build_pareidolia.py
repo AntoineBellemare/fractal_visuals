@@ -5,7 +5,7 @@ Build a c2-balanced pareidolia stimulus dataset across the curated 25 families
 Strategy
 --------
 1. Generate a candidate pool: curated families x complexity grid x seeds (or seeds
-   only for NS sims). Measure c2 via mfractal.wavelet_leaders_2d on each candidate.
+   only for NS sims). Measure c2 via fractalism.wavelet_leaders_2d on each candidate.
 2. Bin candidates by measured c2 into 5 bins spanning monofractal -> strongly
    multifractal. Per (domain, bin), select up to N stimuli with family diversity
    (round-robin across families before allowing repeats).
@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import mfractal as mf
+import fractalism as mf
 
 
 # --- Curated set (same as benchmarks/make_figures.py) ---
@@ -52,7 +52,7 @@ CONTROLS = {"gneiss", "warped_fbm"}
 # Fail fast and loudly if this list ever drifts onto a retired family again.
 # `stratified`, `cloud_mrw` and `choppy` sat here unnoticed after commit af17c50
 # pruned them, and 17 of the 106 shipped stimuli were built from names that no
-# longer generate. See mfractal/retired.py.
+# longer generate. See fractalism/retired.py.
 for _dom, _fams in CURATED.items():
     mf.validate_families(_fams)
 

@@ -1,6 +1,6 @@
 """
 demo.py -- regenerate a showcase montage from the finalized flagships.
-Run:  python -m mfractal.demo
+Run:  python -m fractalism.demo
 """
 import os
 import numpy as np
@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-import mfractal as mf
+import fractalism as mf
 
 OUT = os.environ.get("MFRACTAL_OUT", "/home/claude/out")
 os.makedirs(OUT, exist_ok=True)
@@ -49,7 +49,7 @@ def main():
         if j == 0:
             ax.set_ylabel("sample_battery()", fontsize=10)
 
-    fig.suptitle("mfractal showcase  |  Flagship 1 (within-image FD) \u00b7 "
+    fig.suptitle("fractalism showcase  |  Flagship 1 (within-image FD) \u00b7 "
                  "Flagship 2 (multifractal cloud) \u00b7 sampled battery",
                  fontsize=14)
     path = f"{OUT}/fig_showcase.png"
