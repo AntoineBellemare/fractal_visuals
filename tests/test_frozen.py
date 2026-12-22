@@ -16,6 +16,8 @@ with open(os.path.join(HERE, "golden.json")) as fh:
 
 SLOW = {"eddies", "vorticity"}          # Navier-Stokes simulations, about 20 s each
 ATOL = 1e-6
+# A chaotic map amplifies last-bit differences between platforms, so it gets a wider band.
+FAMILY_ATOL = {"de_jong_attractor": 1e-2}
 
 
 def _params():
@@ -32,11 +34,12 @@ def test_golden_covers_every_live_family():
 def test_family_reproduces_reference(family):
     img = mf.generate(family, GOLDEN["n"], GOLDEN["complexity"], GOLDEN["seed"])
     got, ref = fingerprint(img), GOLDEN["families"][family]
+    atol = FAMILY_ATOL.get(family, ATOL)
     assert got["shape"] == ref["shape"]
     assert np.isfinite(np.asarray(img)).all()
-    np.testing.assert_allclose(got["mean"], ref["mean"], atol=ATOL)
-    np.testing.assert_allclose(got["std"], ref["std"], atol=ATOL)
-    np.testing.assert_allclose(got["blocks"], ref["blocks"], atol=ATOL)
+    np.testing.assert_allclose(got["mean"], ref["mean"], atol=atol)
+    np.testing.assert_allclose(got["std"], ref["std"], atol=atol)
+    np.testing.assert_allclose(got["blocks"], ref["blocks"], atol=atol)
 
 
 def test_estimators_reproduce_reference():
