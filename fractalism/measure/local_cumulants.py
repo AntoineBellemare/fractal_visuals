@@ -169,7 +169,8 @@ def shape_map(c1, c2_bg, c2_shape, shape_mask, grid=GRID):
 if __name__ == "__main__":   # quick self-check on one corpus image
     from fractalism.control.corpus import load_field, measure_c2_field
     import pandas as pd
-    d = pd.read_csv(ROOT / "benchmarks" / "regressor" / "corpus" / "manifest.csv").sample(1, random_state=0)
+    from fractalism.control.paths import RUNS
+    d = pd.read_csv(RUNS / "corpus" / "manifest.csv").sample(1, random_state=0)
     p = d.iloc[0]["path"]
     f = load_field(p)
     c1m, c2m = local_cumulant_map(f)

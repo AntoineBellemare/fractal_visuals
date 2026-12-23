@@ -48,3 +48,10 @@ def test_calibrated_cascade_runs():
     cal = Calibration.load()
     f = cal.cascade(c1_want=1.3, c2_want=-0.5, n=128, seed=0)
     assert f.shape == (128, 128)
+
+
+def test_manifest_path_inside_and_outside_repo(tmp_path):
+    inside = paths.ROOT / "benchmarks" / "regressor" / "corpus" / "x.npy"
+    assert paths.manifest_path(inside) == "benchmarks/regressor/corpus/x.npy"
+    outside = tmp_path / "runs" / "x.npy"
+    assert Path(paths.manifest_path(outside)).is_absolute()
