@@ -27,6 +27,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from fractalism.control.paths import RUNS  # noqa: E402
 from fractalism.control.corpus import ROOT, CANON_RES, to_canonical_gray, load_field, measure_c2_field  # noqa: E402
 
 
@@ -69,7 +70,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=40, help="number of corpus images to sample")
     ap.add_argument("--manifest",
-                    default=str(ROOT / "benchmarks" / "regressor" / "corpus" / "manifest.csv"))
+                    default=str(RUNS / "corpus" / "manifest.csv"))
     args = ap.parse_args()
 
     import pandas as pd

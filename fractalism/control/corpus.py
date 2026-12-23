@@ -63,7 +63,7 @@ import fractalism as mf
 CANON_RES = 512          # resolution at which c2 LABELS are measured (grayscale)
 C2_SANITY = 3.0          # |c2| above this == sparse-field estimator artifact -> drop
 
-from fractalism.control.paths import RUNS  # noqa: E402
+from fractalism.control.paths import RUNS, manifest_path  # noqa: E402
 OUT_DIR = RUNS / "corpus"
 IMG_DIR = OUT_DIR / "images"
 
@@ -166,7 +166,7 @@ def _save_field_npy(field01: np.ndarray, path: Path) -> None:
 
 
 def _rel(path: Path) -> str:
-    return path.resolve().relative_to(ROOT).as_posix()
+    return manifest_path(path)
 
 
 # --------------------------------------------------------------------------- #

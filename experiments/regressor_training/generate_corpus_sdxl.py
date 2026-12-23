@@ -36,7 +36,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from fractalism.control.paths import RUNS, PROMPT_BANKS  # noqa: E402,F401
+from fractalism.control.paths import RUNS, PROMPT_BANKS, manifest_path  # noqa: E402,F401
 
 sys.path.insert(0, str(PROMPT_BANKS))
 from fractalism.control.corpus import measure_c2, ROOT as _ROOT  # noqa: E402
@@ -163,7 +163,7 @@ def main():
                 if not np.isfinite(c2) or abs(c2) > 3.0:
                     continue
                 img.save(fp, optimize=True)
-                new_rows.append(dict(path=Path(fp).resolve().relative_to(_ROOT).as_posix(),
+                new_rows.append(dict(path=manifest_path(fp),
                                      c1=round(c1, 5), c2=round(c2, 5), source="diffusion",
                                      group=f"diffusion:{fam}:{pi}"))
                 if k % 10 == 0 or k == 1:
@@ -200,7 +200,7 @@ def main():
             counts[b] += 1; kept += 1; status = f"bin{b}"
             fpath = out / f"{fam}_p{pi}_s{seed}_cfg{cfg:g}_st{steps}.png"
             img.save(fpath, optimize=True)
-            new_rows.append(dict(path=Path(fpath).resolve().relative_to(_ROOT).as_posix(),
+            new_rows.append(dict(path=manifest_path(fpath),
                                  c1=round(c1, 5), c2=round(c2, 5), source="diffusion",
                                  group=f"diffusion:{fam}:{pi}"))
         if attempts % 20 == 0 or status != "drop":

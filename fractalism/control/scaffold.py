@@ -32,7 +32,7 @@ import numpy as np
 from PIL import Image
 import torch
 
-from fractalism.control.paths import ROOT, RUNS, PROMPT_BANKS  # noqa: E402,F401
+from fractalism.control.paths import ROOT, RUNS, PROMPT_BANKS, manifest_path  # noqa: E402,F401
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(PROMPT_BANKS))
@@ -108,7 +108,7 @@ def build_scaffold_corpus(args):
                     c1tag = "" if c1t is None else f"_c1{c1t:+.2f}"
                     fp = img_dir / f"{fam}{c1tag}_t{t:+.2f}_s{s}.png"
                     img.save(fp, optimize=True)
-                    rel = fp.resolve().relative_to(ROOT).as_posix()
+                    rel = manifest_path(fp)
                     band = f"{round(c1,1):+.1f},{round(c2,1):+.1f}"
                     by_path[rel] = dict(path=rel, c1=round(c1, 5), c2=round(c2, 5),
                                         source="scaffold", group=f"scaffold:{fam}:{band}")

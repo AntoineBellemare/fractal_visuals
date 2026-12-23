@@ -34,6 +34,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from fractalism.control.paths import RUNS  # noqa: E402
 from fractalism.control import corpus as bc  # noqa: E402  (reuses load_field / to_canonical_gray -- the
                             # repo's own faithful-field reader, so a heavy-tailed .npy
                             # cascade field is read at full float precision and never
@@ -360,7 +361,7 @@ def main():
     print("=" * 70)
     print("CORPUS PASS  (benchmarks/regressor/corpus/manifest.csv)")
     print("=" * 70)
-    manifest_path = ROOT / "benchmarks" / "regressor" / "corpus" / "manifest.csv"
+    manifest_path = RUNS / "corpus" / "manifest.csv"
     corpus_df = measure_corpus(manifest_path)
 
     print()
@@ -368,7 +369,7 @@ def main():
     print("NATURAL_ATLAS PASS (independent 2nd sample)")
     print("=" * 70)
     atlas_csv = ROOT / "benchmarks" / "results" / "natural_atlas.csv"
-    atlas_base = ROOT / "benchmarks" / "regressor" / "natural_atlas"
+    atlas_base = RUNS / "natural_atlas"
     atlas_df = measure_natural_atlas(atlas_csv, atlas_base)
 
     # combined CSV output
