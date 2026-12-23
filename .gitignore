@@ -107,4 +107,8 @@ benchmarks/regressor/*.log
 # (family + complexity + seed + --normalise), so we track the manifests, the measured
 # pool and the montage, not 57 MB of regenerable pixels.
 datasets/pareidolia_rock/images/
+
+# c2-binned set: PNGs are archived on Zenodo (datasets/archives.json).
+# Fetch them with: python -m fractalism.stimuli.archive fetch pareidolia
+datasets/pareidolia/images/
 datasets/pareidolia_rock/twins/
