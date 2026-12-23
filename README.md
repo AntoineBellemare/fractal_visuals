@@ -6,9 +6,9 @@ cloud, fluid, bark, fire, metal), SDXL generation guided toward a requested
 fractal dimension (c1) and intermittency (c2), and the experimental stimulus
 sets built from both.
 
-The earlier monofractal (1/f) work, including the 300 FD stimuli of the online
-pareidolia study (`legacy/images/FD12`, `FD14`, `FD16`), lives under
-[`legacy/`](legacy/). The current toolbox lives in [`fractalism/`](fractalism/).
+The earlier monofractal (1/f) work lives under [`legacy/`](legacy/). The 300 FD
+stimuli of the online pareidolia study are kept with the study data in the
+MachinePareidolia repository. The current toolbox lives in [`fractalism/`](fractalism/).
 
 ---
 
@@ -38,7 +38,8 @@ datasets/pareidolia/          the experimental stimulus set (PNG + manifest.csv 
 datasets/reach_map.py         where c1 and c2 can be crossed, per domain
 datasets/build_pareidolia_rock.py, make_twins.py   crossed c1 x c2 rock set + phase-scrambled twins
 datasets/pareidolia_rock/     manifest of the crossed set (images regenerate, gitignored)
-legacy/                       previous notebooks, FD-binned image archive, old-dev scripts
+datasets/archives.json        archive file, checksum and DOI of each frozen stimulus set
+legacy/                       previous notebooks, old-dev scripts
 ```
 
 ---
