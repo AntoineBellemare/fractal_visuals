@@ -1,0 +1,40 @@
+{
+  "pareidolia": {
+    "folder": "pareidolia",
+    "doi": "10.5281/zenodo.25517693",
+    "record": "https://zenodo.org/records/25517693",
+    "files": [
+      {
+        "file": "fractalism_pareidolia_c2.part01.zip",
+        "sha256": "bf2b551f20896dbd71c52a8fdabb57d370c610545303b49709b6c484004c80b2"
+      },
+      {
+        "file": "fractalism_pareidolia_c2.part02.zip",
+        "sha256": "8d00e308177f192cd6134285bc7bcbc0cd65e0c361aba0979a1b5884cde595b8"
+      }
+    ]
+  },
+  "pareidolia_rock": {
+    "folder": "pareidolia_rock",
+    "doi": "10.5281/zenodo.25547635",
+    "record": "https://zenodo.org/records/25547635",
+    "files": [
+      {
+        "file": "fractalism_pareidolia_rock.part01.zip",
+        "sha256": "1d3d08f189dfbc4774b30a9dd597d1eb9a5e56f73cb623e2074fa93c1aa1afa1"
+      },
+      {
+        "file": "fractalism_pareidolia_rock.part02.zip",
+        "sha256": "e72a085eafbc13548c9f3c15356eb1b9c772ae29f0d5402baddf9d40a7aa0c38"
+      },
+      {
+        "file": "fractalism_pareidolia_rock.part03.zip",
+        "sha256": "0a384b3e8aa1f062e71b66b53568fd8224ede7ea03f7fb7d5b4fa14d2ea9fbb4"
+      },
+      {
+        "file": "fractalism_pareidolia_rock.part04.zip",
+        "sha256": "7f6d3b00b0cd330ee0992d1163cd929a376adf3dc33fa735ab9beabfaf0bec12"
+      }
+    ]
+  }
+}
