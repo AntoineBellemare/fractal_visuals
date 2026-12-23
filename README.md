@@ -1,4 +1,4 @@
-# fractal_visuals
+# fractalism
 
 A toolbox for generating and measuring **(multi)fractal natural textures** for
 pareidolia research. It covers procedural generators in six domains (rock,
@@ -34,7 +34,7 @@ benchmarks/results/           per-experiment CSVs (validation, guidance, atlases
 benchmarks/figures/           benchmark and results figures
 benchmarks/regressor/         run artefacts (corpus, checkpoints, outputs), gitignored
 datasets/build_pareidolia.py  candidate pool -> c2 binning -> balanced selection
-datasets/pareidolia/          the experimental stimulus set (PNG + manifest.csv + montage.png)
+datasets/pareidolia/          the c2-binned stimulus set (manifest.csv + montage.png, images on Zenodo)
 datasets/reach_map.py         where c1 and c2 can be crossed, per domain
 datasets/build_pareidolia_rock.py, make_twins.py   crossed c1 x c2 rock set + phase-scrambled twins
 datasets/pareidolia_rock/     manifest of the crossed set (images regenerate, gitignored)
@@ -278,6 +278,24 @@ The tests compare every live family and the core estimators with `tests/golden.j
 seed. Run `python tests/make_golden.py` to regenerate the reference when a change to the output
 is intended.
 
+## Stimulus archives
+
+The frozen stimulus sets are archived on Zenodo. `datasets/archives.json` records
+their files, checksums and DOIs.
+
+| Set | DOI |
+|---|---|
+| `datasets/pareidolia` (c2-binned, 106 images) | [10.5281/zenodo.25517693](https://doi.org/10.5281/zenodo.25517693) |
+| `datasets/pareidolia_rock` (crossed c1 x c2, 96 images and 96 twins) | [10.5281/zenodo.25547635](https://doi.org/10.5281/zenodo.25547635) |
+
+```bash
+python -m fractalism.stimuli.archive fetch pareidolia        # download and verify the images
+python -m fractalism.stimuli.archive fetch pareidolia_rock
+```
+
+The repo tracks the manifests. The images come from the archive, or from
+`datasets/regenerate_rock.py` for the rock set.
+
 ## License
 
-(unchanged from the upstream repo - see git history)
+MIT. See [`LICENSE`](LICENSE).
