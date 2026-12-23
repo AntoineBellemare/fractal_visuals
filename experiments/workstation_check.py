@@ -4,7 +4,7 @@ Runs the test suite, looks for the corpus and the trained checkpoints, then make
 few short SDXL runs (guided c2, joint c1 sweep, tile ControlNet). Each step is a
 separate process. Logs and a summary go to ``<RUNS>/workstation_check/``.
 
-  python experiments/workstation_check.py            # all steps, about 10 minutes on a 3090
+  python experiments/workstation_check.py            # all steps, about 10 minutes on a 3090. "weak" marks control in the right direction with a small gap
   python experiments/workstation_check.py --quick    # tests and artefact checks only
 """
 from __future__ import annotations
@@ -22,7 +22,6 @@ sys.path.insert(0, str(ROOT))
 from fractalism.control.paths import RUNS  # noqa: E402
 
 OUT = RUNS / "workstation_check"
-PROMPT = "macro photograph of white marble with dark veins, natural texture, detailed"
 results = []
 
 
@@ -37,10 +36,12 @@ def run(name, cmd, timeout=1800):
     try:
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout,
                            encoding="utf-8", errors="replace")
-        text, ok = p.stdout + "\n" + p.stderr, p.returncode == 0
+        text, err, ok = p.stdout, p.stderr, p.returncode == 0
     except subprocess.TimeoutExpired as e:
-        text, ok = f"timeout after {timeout}s\n{e.stdout or ''}", False
-    (OUT / f"{name}.log").write_text(text, encoding="utf-8")
+        text, err, ok = f"timeout after {timeout}s\n{e.stdout or ''}", "", False
+    (OUT / f"{name}.log").write_text(text + "\n--- stderr ---\n" + err, encoding="utf-8")
+    if not ok:  # the error message is the useful line when a step fails
+        text = text + "\n" + err
     return ok, text, time.time() - t0
 
 
@@ -87,12 +88,16 @@ def step_artefacts():
 
 
 def step_guided_c2():
-    """Same prompt and seed at two c2 targets. The lower target should measure lower."""
+    """Default marble prompt, seed and step count at two c2 targets.
+
+    These are the documented settings (50 steps, guidance scale 200). The lower target
+    should measure lower.
+    """
     measured = {}
-    for target in (-0.10, -0.60):
+    for target in (-0.10, -0.70):
         ok, text, dt = run(f"guided_c2_{abs(target):.2f}",
-                           [sys.executable, "-m", "fractalism.control.guidance", "--prompt", PROMPT,
-                            "--c2-target", str(target), "--seed", "0", "--steps", "30",
+                           [sys.executable, "-m", "fractalism.control.guidance",
+                            "--c2-target", str(target), "--seed", "0",
                             "--out", str(OUT / "guided")])
         m = re.search(r"measured ([+-]?\d+\.\d+)", text)
         if not ok or not m:
@@ -100,17 +105,25 @@ def step_guided_c2():
             return
         measured[target] = float(m.group(1))
         record(f"guided c2 target {target:+.2f}", "ok", f"measured {measured[target]:+.3f} ({dt:.0f}s)")
-    gap = measured[-0.10] - measured[-0.60]
-    record("guided c2 follows the target", "ok" if gap > 0.05 else "FAIL",
-           f"measured gap {gap:+.3f} for a requested gap of +0.50")
+    gap = measured[-0.10] - measured[-0.70]
+    status = "ok" if gap > 0.20 else ("weak" if gap > 0 else "FAIL")
+    record("guided c2 follows the target", status,
+           f"measured gap {gap:+.3f} for a requested gap of +0.60")
 
 
 def step_joint_c1():
     ok, text, dt = run("joint_c1_sweep",
                        [sys.executable, "-m", "fractalism.control.joint_guidance", "--mode", "c1sweep",
-                        "--families", "marble", "--c1-vals", "1.1,1.7", "--steps", "30",
+                        "--families", "marble", "--c1-vals", "1.1,1.7",
                         "--out", str(OUT / "joint")])
-    record("joint guidance c1 sweep", "ok" if ok else "FAIL", f"{last_line(text)} ({dt:.0f}s)")
+    got = [(float(a), float(b)) for a, b in re.findall(r"c1t=([+-]?\d+\.\d+) -> c1=(\d+\.\d+)", text)]
+    if not ok or len(got) < 2:
+        record("joint guidance c1 sweep", "FAIL", f"{last_line(text)} ({dt:.0f}s)")
+        return
+    gap = got[-1][1] - got[0][1]
+    status = "ok" if gap > 0.20 else ("weak" if gap > 0 else "FAIL")
+    record("joint guidance c1 sweep", status,
+           ", ".join(f"target {t:.2f} -> {m:.3f}" for t, m in got) + f" ({dt:.0f}s)")
 
 
 def step_eval_joint():
@@ -124,9 +137,11 @@ def step_controlnet():
     ok, text, dt = run("controlnet_single",
                        [sys.executable, "-m", "fractalism.control.controlnet", "--mode", "single",
                         "--substrate", "weathered granite rock surface", "--c1-target", "1.3",
-                        "--c2-target", "-0.5", "--cn-sweep", "0.9", "--steps", "30",
+                        "--c2-target", "-0.5", "--cn-sweep", "0.9",
                         "--out", str(OUT / "controlnet")])
-    record("tile ControlNet single render", "ok" if ok else "FAIL", f"{last_line(text)} ({dt:.0f}s)")
+    m = re.search(r"cn_scale [\d.]+ -> TRUE \(c1=([\d.]+), c2=([+-]?[\d.]+)\)", text)
+    detail = f"target (1.30, -0.50) -> measured ({m.group(1)}, {m.group(2)})" if m else last_line(text)
+    record("tile ControlNet single render", "ok" if ok and m else "FAIL", f"{detail} ({dt:.0f}s)")
 
 
 def main():
